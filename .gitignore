@@ -1,0 +1,25 @@
+# 認証情報・設定
+.wrangler/
+.vercel/
+
+# 元の日本語ファイル（ASCII変換済みのものだけ使う）
+*.HEIC
+*.heic
+カリフォルニア*.jpg
+キッズバレエ.png
+チアダンス.png
+テーマパーク*.png
+テーマパーク*.jpg
+ピースワン.png
+三浦道場.png
+千葉ジェッツ.png
+講師_*.jpg
+講師_*.png
+
+# バックアップ
+*.bak
+_b_index.html
+index-b.html
+
+# システム
+.DS_Store

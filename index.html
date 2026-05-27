@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キッズスクール 無料体験 | ゴールドジム南船橋千葉</title>
+  <meta name="description" content="ゴールドジム南船橋千葉のキッズスクールで無料体験受付中！バレエ・チアダンス・ストリートダンス・空手など6クラス。3歳から通える本格スクール。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:      #F4EDD8;
+      --sand-lt:   #FAF6EC;
+      --sand-dk:   #E2D4B0;
+      --cream:     #FDFAF3;
+      --ocean:     #1A5F8C;
+      --ocean-dk:  #0F3D5E;
+      --ocean-lt:  #3D8AB5;
+      --orange:    #E8541A;
+      --orange-dk: #B83A08;
+      --orange-lt: #F07040;
+      --mustard:   #D4920A;
+      --mustard-lt:#F0B830;
+      --text:      #2A1F0F;
+      --text-mid:  #5A4828;
+      --text-lt:   #8A7050;
+      --white:     #FFFFFF;
+      --max:       900px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Oswald for display headings */
+    .oswald { font-family: 'Oswald', sans-serif; }
+
+    /* ─── FADE-IN ─── */
+    .fi {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fi.up { opacity: 1; transform: none; }
+    .fi.d1 { transition-delay: 0.1s; }
+    .fi.d2 { transition-delay: 0.22s; }
+    .fi.d3 { transition-delay: 0.36s; }
+    .fi.d4 { transition-delay: 0.5s; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 14px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    .nav.scrolled {
+      background: rgba(253,250,243,0.97);
+      box-shadow: 0 1px 0 rgba(42,31,15,0.1);
+    }
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      color: var(--ocean-dk); font-weight: 700; font-size: 16px;
+      letter-spacing: 0.06em; text-decoration: none; line-height: 1.25;
+    }
+    .nav-logo span {
+      display: block; font-family: 'Zen Kaku Gothic New', sans-serif;
+      color: var(--text-lt); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+    .nav-cta {
+      background: var(--orange); color: var(--white); font-weight: 900;
+      font-size: 13px; padding: 10px 24px; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 14px rgba(232,84,26,0.35);
+    }
+    .nav-cta:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    /* Sun burst background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,184,48,0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 80% 100%, rgba(26,95,140,0.12) 0%, transparent 60%);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('hero-cheer.png') center 30% / cover no-repeat;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 840px; padding: 120px 28px 80px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ocean); color: var(--white);
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; padding: 7px 20px; border-radius: 50px;
+      margin-bottom: 36px;
+    }
+    .hero-badge::before { content: '★'; color: var(--mustard-lt); }
+    .hero-h1 {
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 900; line-height: 1.15;
+      letter-spacing: -0.02em; margin-bottom: 10px;
+      color: var(--text);
+    }
+    .hero-h1 em {
+      display: block; font-style: normal;
+      font-size: 0.52em; font-weight: 700;
+      color: var(--ocean); margin-top: 12px; opacity: 0.85;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 2.8vw, 17px);
+      color: var(--text-mid); line-height: 2;
+      margin: 28px 0 48px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--orange); color: var(--white);
+      font-weight: 900; font-size: clamp(16px, 4vw, 20px);
+      padding: 18px 56px; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.06em;
+      box-shadow: 0 6px 28px rgba(232,84,26,0.4);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover {
+      background: var(--orange-dk); transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(232,84,26,0.5);
+    }
+    .hero-note {
+      font-size: 12px; color: var(--text-lt);
+      margin-top: 16px; letter-spacing: 0.04em;
+    }
+    .hero-wave {
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+    .hero-wave svg { display: block; width: 100%; }
+
+    /* ─── IDENTITY / TAGLINE ─── */
+    .identity {
+      background: var(--ocean-dk);
+      padding: 80px 28px;
+      text-align: center; position: relative;
+      overflow: hidden;
+    }
+    .identity::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('venice.jpg') center / cover no-repeat;
+      opacity: 0.13;
+      mix-blend-mode: luminosity;
+      pointer-events: none; z-index: 0;
+    }
+    .identity-inner { position: relative; z-index: 1; }
+    .identity-inner { max-width: var(--max); margin: 0 auto; }
+    .identity-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(32px, 7vw, 64px);
+      font-weight: 700; letter-spacing: 0.04em;
+      color: var(--white); line-height: 1.1; margin-bottom: 12px;
+    }
+    .identity-tag span { color: var(--mustard-lt); }
+    .identity-sub {
+      font-size: clamp(14px, 2.5vw, 17px);
+      color: rgba(255,255,255,0.6); margin-bottom: 52px;
+    }
+    .pc-text { display: none; }
+    @media (min-width: 640px) {
+      .sp-text { display: none; }
+      .pc-text { display: block; }
+    }
+    .sport-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 560px; margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .sport-badges { grid-template-columns: repeat(3, 1fr); max-width: 100%; }
+    }
+    .sport-badge {
+      position: relative;
+      border-radius: 16px; overflow: hidden;
+      aspect-ratio: 3/4;
+      text-decoration: none; cursor: pointer; display: block;
+      border: 2px solid transparent;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .sport-badge:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--mustard-lt);
+    }
+    .sport-badge-img {
+      position: absolute; inset: 0;
+      background: center / cover no-repeat;
+      transition: transform 0.4s ease;
+    }
+    .sport-badge:hover .sport-badge-img { transform: scale(1.07); }
+    .sport-badge-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15,61,94,0.05) 0%,
+        rgba(15,61,94,0.72) 100%
+      );
+    }
+    .sport-badge-name {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 16px 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--white);
+      text-align: center;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    .section { padding: 110px 28px; }
+    .section-alt { background: var(--sand-lt); }
+    .inner { max-width: var(--max); margin: 0 auto; }
+    .sec-label {
+      display: inline-block; font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--ocean);
+      background: rgba(26,95,140,0.08);
+      padding: 4px 14px; border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .sec-h2 {
+      font-size: clamp(26px, 5.5vw, 46px);
+      font-weight: 900; line-height: 1.2;
+      letter-spacing: -0.015em; margin-bottom: 16px;
+      color: var(--text);
+    }
+    .sec-lead {
+      font-size: 16px; color: var(--text-mid);
+      line-height: 1.85; margin-bottom: 60px;
+    }
+    .wave-line {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--mustard));
+      border-radius: 2px; margin-bottom: 48px;
+    }
+
+    /* ─── PHILOSOPHY / WORLD VIEW ─── */
+    .philosophy {
+      background: var(--cream); padding: 110px 28px;
+      text-align: center;
+    }
+    .philosophy-inner { max-width: 680px; margin: 0 auto; }
+    .phil-h2 {
+      font-size: clamp(26px, 5.5vw, 46px);
+      font-weight: 900; line-height: 1.25;
+      color: var(--text); margin-bottom: 28px;
+    }
+    .phil-h2 strong { color: var(--ocean); }
+    .phil-body {
+      font-size: clamp(15px, 2.5vw, 17px);
+      color: var(--text-mid); line-height: 2.1; margin-bottom: 0;
+    }
+
+    /* ─── STORY ─── */
+    .story { background: var(--sand-lt); padding: 0; }
+    .story-prose {
+      padding: 100px 28px;
+      max-width: 660px; margin: 0 auto; text-align: center;
+    }
+    .story-prose p {
+      font-size: clamp(17px, 3.2vw, 24px);
+      line-height: 2; font-weight: 500; color: var(--text);
+    }
+    .story-prose p + p { margin-top: 28px; }
+    .story-prose strong { color: var(--ocean); font-weight: 900; }
+    .story-img {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--sand-dk) center / cover no-repeat;
+      position: relative;
+    }
+    .story-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(244,237,216,0.1) 0%, rgba(244,237,216,0.5) 100%);
+    }
+
+    /* ─── WHY / CALIFORNIA ─── */
+    .california {
+      background: var(--cream); padding: 110px 28px;
+    }
+    .cal-inner { max-width: var(--max); margin: 0 auto; }
+    .cal-h2 {
+      font-size: clamp(22px, 4.5vw, 38px);
+      font-weight: 900; line-height: 1.35;
+      color: var(--text); margin-bottom: 56px;
+    }
+    .cal-h2 span { color: var(--ocean); }
+    .cal-grid {
+      display: grid; gap: 28px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .cal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .cal-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cal-card {
+      background: var(--white);
+      border-radius: 16px; padding: 36px 28px;
+      box-shadow: 0 4px 24px rgba(42,31,15,0.07);
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .cal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(42,31,15,0.13);
+    }
+    .cal-icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--ocean-lt), var(--ocean-dk));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin: 0 auto 20px;
+    }
+    .cal-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .cal-desc { font-size: 13px; color: var(--text-mid); line-height: 1.8; }
+
+    /* ─── GROWTH ─── */
+    .growth { background: var(--sand-lt); padding: 110px 28px; }
+    .growth-inner { max-width: var(--max); margin: 0 auto; }
+    .growth-grid {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 640px) { .growth-grid { grid-template-columns: repeat(3, 1fr); } }
+    .growth-card {
+      background: var(--white); border-radius: 14px;
+      padding: 32px 24px; text-align: center;
+      box-shadow: 0 2px 16px rgba(42,31,15,0.06);
+      border-top: 3px solid var(--mustard);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .growth-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(42,31,15,0.12);
+    }
+    .growth-num {
+      display: block; font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--orange); margin-bottom: 18px;
+    }
+    .growth-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .growth-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .growth-desc { font-size: 13px; color: var(--text-mid); line-height: 1.8; }
+
+    /* ─── STAGE ─── */
+    .stage { background: var(--cream); padding: 0; }
+    .stage-hero {
+      position: relative; height: 60vh; min-height: 380px;
+      background: url('stage-theme-wave.jpg') center / 130% auto no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .stage-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom, rgba(15,61,94,0.4), rgba(15,61,94,0.65)
+      );
+    }
+    .stage-content {
+      position: relative; z-index: 1;
+      text-align: center; padding: 0 28px;
+    }
+    .stage-content h2 {
+      font-size: clamp(30px, 7vw, 60px);
+      font-weight: 900; line-height: 1.15;
+      color: var(--white); letter-spacing: -0.02em;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.4);
+    }
+    .stage-content h2 span { color: var(--mustard-lt); }
+    .stage-content p {
+      font-size: clamp(14px, 2.5vw, 18px);
+      color: rgba(255,255,255,0.8); margin-top: 18px;
+    }
+    .stage-photos {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+    }
+    @media (min-width: 640px) { .stage-photos { grid-template-columns: repeat(4, 1fr); } }
+    .stage-photo {
+      aspect-ratio: 3/4;
+      background: var(--sand-dk) center / cover no-repeat;
+      overflow: hidden; transition: transform 0.4s ease;
+    }
+    .stage-photos:hover .stage-photo { filter: brightness(0.8) saturate(0.8); }
+    .stage-photos .stage-photo:hover {
+      filter: none; transform: scale(1.03); z-index: 1;
+    }
+
+    /* ─── REASSURE ─── */
+    .reassure { background: var(--ocean-dk); padding: 110px 28px; }
+    .reassure-inner { max-width: var(--max); margin: 0 auto; }
+    .reassure-inner .sec-label { color: var(--mustard-lt); background: rgba(240,184,48,0.12); }
+    .reassure-inner .sec-h2 { color: var(--white); }
+    .reassure-grid {
+      display: grid; gap: 24px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .reassure-grid { grid-template-columns: repeat(3, 1fr); } }
+    .reassure-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 40px 28px;
+      transition: background 0.25s;
+    }
+    .reassure-card:hover { background: rgba(255,255,255,0.12); }
+    .reassure-icon { font-size: 38px; margin-bottom: 20px; display: block; }
+    .reassure-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+    .reassure-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.85; }
+
+    /* ─── VOICES ─── */
+    .voices { background: var(--sand-lt); padding: 110px 28px; }
+    .voices-inner { max-width: var(--max); margin: 0 auto; }
+    .voice-grid {
+      display: grid; gap: 20px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 600px) { .voice-grid { grid-template-columns: repeat(2, 1fr); } }
+    .voice-card {
+      background: var(--white); border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 3px 20px rgba(42,31,15,0.07);
+      border-left: 4px solid var(--orange);
+    }
+    .voice-q {
+      font-size: 48px; line-height: 1; color: var(--orange);
+      opacity: 0.25; margin-bottom: -10px; font-weight: 900;
+    }
+    .voice-text { font-size: 14px; line-height: 1.95; color: var(--text); margin-bottom: 18px; }
+    .voice-author {
+      font-size: 11px; color: var(--text-lt);
+      padding-top: 14px; border-top: 1px solid var(--sand-dk);
+    }
+
+    /* ─── PARTNER LOGOS ─── */
+    .partners { background: var(--cream); padding: 60px 28px; text-align: center; }
+    .partners-inner { max-width: var(--max); margin: 0 auto; }
+    .partners-label {
+      font-size: 11px; letter-spacing: 0.22em; color: var(--text-lt);
+      text-transform: uppercase; margin-bottom: 28px; display: block;
+    }
+    .partners-logos { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; align-items: center; }
+    .partner-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--text-mid);
+      background: var(--sand-lt);
+      border: 1px solid var(--sand-dk);
+      border-radius: 8px; padding: 10px 20px;
+    }
+
+    /* ─── CLASSES ─── */
+    .classes { background: var(--sand-lt); padding: 110px 28px; }
+    .classes-inner { max-width: var(--max); margin: 0 auto; }
+    .class-grid {
+      display: grid; gap: 24px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .class-grid { grid-template-columns: repeat(2, 1fr); } }
+    .class-card {
+      background: var(--white); border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(42,31,15,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .class-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 44px rgba(42,31,15,0.14);
+    }
+    .class-photo {
+      height: 210px;
+      background: var(--sand-dk) center / cover no-repeat;
+      position: relative; overflow: hidden;
+    }
+    .class-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(15,61,94,0) 40%, rgba(15,61,94,0.75) 100%);
+    }
+    .class-photo-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 16px 20px; z-index: 1;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .class-emoji { font-size: 22px; }
+    .class-name { font-size: 16px; font-weight: 700; color: var(--white); }
+    .class-body { padding: 24px 22px 26px; }
+    .class-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .class-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+      padding: 4px 13px; border-radius: 50px;
+    }
+    .class-tag.age  { background: rgba(26,95,140,0.1); color: var(--ocean); }
+    .class-tag.day  { background: var(--sand-lt); color: var(--text-mid); border: 1px solid var(--sand-dk); }
+    .class-tag.free { background: var(--orange); color: var(--white); }
+
+    .instructor-box {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--sand-lt);
+      border-left: 3px solid var(--ocean-lt);
+      border-radius: 8px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .instructor-avatar {
+      width: 56px; height: 74px; border-radius: 8px;
+      overflow: hidden; flex-shrink: 0; background: var(--sand-dk);
+    }
+    .instructor-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+    }
+    .instructor-info { flex: 1; min-width: 0; }
+    .instructor-label {
+      display: block; font-size: 9px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ocean); margin-bottom: 3px;
+    }
+    .instructor-name {
+      display: block; font-size: 14px; font-weight: 700;
+      color: var(--text); margin-bottom: 5px;
+    }
+    .instructor-bio { font-size: 11px; color: var(--text-lt); line-height: 1.65; }
+
+    .class-desc { font-size: 13px; color: var(--text-mid); line-height: 1.85; margin-bottom: 14px; }
+    .class-price { font-size: 12px; color: var(--text-lt); margin-bottom: 18px; }
+    .class-price strong { font-size: 20px; color: var(--text); font-weight: 900; margin-left: 4px; }
+    .class-btn {
+      display: block; background: transparent;
+      border: 2px solid var(--ocean);
+      color: var(--ocean); font-weight: 700; font-size: 13px;
+      padding: 13px; text-align: center; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.06em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .class-btn:hover { background: var(--ocean); color: var(--white); }
+
+    /* ─── FAQ ─── */
+    .faq-sec { background: var(--cream); padding: 110px 28px; }
+    .faq-inner { max-width: var(--max); margin: 0 auto; }
+    .faq-list { display: grid; gap: 8px; }
+    .faq-item {
+      background: var(--white); border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(42,31,15,0.05);
+      border: 1px solid var(--sand-dk);
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover { border-color: var(--ocean-lt); }
+    .faq-q {
+      padding: 20px 22px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; color: var(--text);
+    }
+    .faq-q-inner { display: flex; align-items: center; gap: 12px; }
+    .faq-q-inner::before {
+      content: 'Q'; display: inline-flex; align-items: center;
+      justify-content: center; width: 24px; height: 24px;
+      background: var(--ocean); color: var(--white);
+      font-weight: 900; font-size: 13px; border-radius: 6px; flex-shrink: 0;
+    }
+    .faq-icon { font-size: 18px; flex-shrink: 0; color: var(--ocean); }
+    .faq-a {
+      padding: 0 22px 18px 58px;
+      font-size: 13px; color: var(--text-mid); line-height: 1.9;
+    }
+
+    /* ─── CTA BOTTOM ─── */
+    .cta-bottom {
+      position: relative; overflow: hidden;
+      background: var(--sand); padding: 130px 28px;
+      text-align: center;
+    }
+    .cta-bottom::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,184,48,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 80% 100%, rgba(26,95,140,0.12) 0%, transparent 60%);
+    }
+    .cta-bottom > *:not(.cta-bg) { position: relative; z-index: 1; }
+    .cta-pre {
+      display: inline-block; font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--ocean);
+      background: rgba(26,95,140,0.08);
+      padding: 5px 16px; border-radius: 4px; margin-bottom: 28px;
+    }
+    .cta-h2 {
+      font-size: clamp(30px, 7vw, 58px);
+      font-weight: 900; line-height: 1.2;
+      letter-spacing: -0.02em; margin-bottom: 18px; color: var(--text);
+    }
+    .cta-sub {
+      font-size: 16px; color: var(--text-mid);
+      margin-bottom: 52px; line-height: 1.9;
+    }
+    .cta-main-btn {
+      display: inline-block; background: var(--orange);
+      color: var(--white); font-weight: 900;
+      font-size: clamp(16px, 4vw, 20px);
+      padding: 22px 68px; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.06em;
+      box-shadow: 0 6px 32px rgba(232,84,26,0.4);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-main-btn:hover {
+      background: var(--orange-dk); transform: translateY(-3px);
+      box-shadow: 0 12px 44px rgba(232,84,26,0.5);
+    }
+    .cta-note { margin-top: 18px; font-size: 12px; color: var(--text-lt); }
+    .cta-tel { margin-top: 44px; font-size: 13px; color: var(--text-mid); }
+    .cta-tel a {
+      color: var(--ocean); font-weight: 700; font-size: 26px;
+      text-decoration: none; display: block; margin-top: 6px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ocean-dk);
+      color: rgba(255,255,255,0.35);
+      text-align: center; padding: 36px 28px;
+      font-size: 11px; line-height: 2.2;
+    }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: var(--mustard-lt); }
+
+    /* ─── FLOAT CTA (mobile) ─── */
+    .float-cta {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--orange); color: var(--white);
+      font-weight: 900; font-size: 15px; letter-spacing: 0.05em;
+      padding: 17px 24px; text-align: center;
+      text-decoration: none; z-index: 300;
+      display: none; transition: background 0.2s;
+    }
+    .float-cta:hover { background: var(--orange-dk); }
+    @media (max-width: 767px) { .float-cta { display: block; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">
+    GOLD'S GYM MINAMIFUNABASHI
+    <span>キッズスクール</span>
+  </a>
+  <a class="nav-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">無料体験に申し込む</a>
+</nav>
+
+
+<!-- ① HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <span class="hero-badge fi">KIDS SCHOOL &nbsp;南船橋千葉&nbsp; 無料体験受付中</span>
+    <h1 class="hero-h1 fi d1">
+      うちの子、<br>こんな顔するんだ。
+      <em>—— その瞬間が、一生の宝になる。</em>
+    </h1>
+    <p class="hero-sub fi d2">
+      バレエ・チアダンス・ストリートダンス・空手…<br>
+      本物のプロが、子どもたちを主役にする。
+    </p>
+    <div class="fi d3">
+      <a class="hero-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
+        無料で体験してみる！
+      </a>
+      <p class="hero-note">初回完全無料 · 入会不要 · 見学もOK</p>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#1A5F8C"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- IDENTITY BAR -->
+<section class="identity">
+  <div class="identity-inner">
+    <div class="identity-tag fi oswald">
+      RESULTS FOR <span>EVERYBODY.</span>
+    </div>
+    <!-- SP版（スマホのみ） -->
+    <p class="identity-sub fi d1 sp-text">
+      はじめて舞台に立った子どもだけが知る、<br>
+      あの感覚がある。<br>
+      緊張で震える足。客席を埋める大勢の目。<br>
+      それでも音楽が流れ、体が動き出した瞬間——<br>
+      「自分はやれる」という確信が、<br>
+      この子の中に生まれる。<br><br>
+      ベニスビーチで生まれた世界トップレベルのジムが<br>
+      60年以上磨いてきたのは、<br>
+      「全ての人に結果を」という、<br>
+      たった一つの信念。<br>
+      それが今、子どもたちのスクールへ。
+    </p>
+    <!-- PC版（640px以上のみ） -->
+    <p class="identity-sub fi d1 pc-text">
+      はじめて舞台に立った子どもだけが知る、あの感覚がある。<br>
+      緊張で震える足。客席を埋める大勢の目。<br>
+      それでも音楽が流れ、体が動き出した瞬間——<br>
+      「自分はやれる」という確信が、この子の中に生まれる。<br><br>
+      ベニスビーチで生まれた世界トップレベルのジムが<br>
+      60年以上磨いてきたのは、「全ての人に結果を」という、<br>
+      たった一つの信念。<br>
+      それが今、子どもたちのスクールへ。
+    </p>
+    <div class="sport-badges fi d2">
+      <a class="sport-badge" href="#class-ballet">
+        <div class="sport-badge-img" style="background-image: url('class-ballet.png'); background-size: auto 120%; background-position: center 30%;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">バレエ</div>
+      </a>
+      <a class="sport-badge" href="#class-theme-dance">
+        <div class="sport-badge-img" style="background-image: url('class-theme-dance.png'); background-size: auto 130%; background-position: center top;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">テーマパークダンス</div>
+      </a>
+      <a class="sport-badge" href="#class-cheer">
+        <div class="sport-badge-img" style="background-image: url('class-cheer.png'); background-size: auto 130%; background-position: center top;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">チアダンス</div>
+      </a>
+      <a class="sport-badge" href="#class-street">
+        <div class="sport-badge-img" style="background-image: url('class-street.png'); background-size: auto 130%; background-position: center top;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">ストリートダンス</div>
+      </a>
+      <a class="sport-badge" href="#class-karate">
+        <div class="sport-badge-img" style="background-image: url('class-karate.png'); background-size: auto 130%; background-position: center top;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">空手</div>
+      </a>
+      <a class="sport-badge" href="#class-theme-ballet">
+        <div class="sport-badge-img" style="background-image: url('class-theme-ballet.jpg'); background-size: auto 130%; background-position: center bottom;"></div>
+        <div class="sport-badge-overlay"></div>
+        <div class="sport-badge-name">テーマパークバレエ</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ② WORLD VIEW -->
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <span class="sec-label fi">OUR PHILOSOPHY</span>
+    <h2 class="phil-h2 fi d1">
+      これは「習い事」じゃない。<br>
+      <strong>人生の経験</strong>だ。
+    </h2>
+    <p class="phil-body fi d2">
+      舞台に立つ。大勢の前で輝く。<br>
+      仲間と声を合わせる。<br>
+      汗をかいて、笑って、泣いて。<br><br>
+      その一つひとつが、この子の「強さ」になる。<br>
+      勉強では手に入らない、本物の自信をここで。
+    </p>
+  </div>
+</section>
+
+
+<!-- ③ STORY -->
+<section class="story">
+  <div class="story-prose">
+    <p class="fi">
+      最初は恥ずかしがって、<br>端っこにいた子が——
+    </p>
+    <p class="fi d1">
+      3ヶ月後、<strong>ステージの真ん中</strong>で、<br>
+      満面の笑みを見せた。
+    </p>
+    <p class="fi d2">
+      その笑顔を見て、思った。<br>
+      <strong>「この子には、もっと大きな世界がある」</strong>と。
+    </p>
+  </div>
+
+  <div class="story-img fi" style="background-image: url('hero-jets.jpg')"></div>
+
+  <div class="story-prose">
+    <p class="fi">
+      子どもたちには、<br><strong>「できた」という感覚</strong>が必要だ。
+    </p>
+    <p class="fi d1">
+      それが積み重なって、<br>揺るぎない<strong>自己肯定感</strong>になる。
+    </p>
+  </div>
+</section>
+
+
+<!-- WHY / CALIFORNIA -->
+<section class="california">
+  <div class="cal-inner">
+    <span class="sec-label fi">WHY CHOOSE US</span>
+    <h2 class="cal-h2 fi d1">
+      <span>Confidence. Expression.<br>Community. Elite Coaching.</span><br>
+      子どもが輝く4つの理由。
+    </h2>
+    <div class="cal-grid">
+      <div class="cal-card fi d1">
+        <div class="cal-icon">🌅</div>
+        <div class="cal-title">本物の自信</div>
+        <p class="cal-desc">舞台でスポットライトを浴びる経験。小さな「できた」が積み重なって、揺るぎない自信になる。</p>
+      </div>
+      <div class="cal-card fi d2">
+        <div class="cal-icon">🎭</div>
+        <div class="cal-title">表現する力</div>
+        <p class="cal-desc">人前で自分を表現する喜び。内にある感情を解放する力が、ここで育まれる。</p>
+      </div>
+      <div class="cal-card fi d1">
+        <div class="cal-icon">🤝</div>
+        <div class="cal-title">一生の仲間</div>
+        <p class="cal-desc">共に汗を流した仲間との絆。学校では得られない、本物のコミュニティがここにある。</p>
+      </div>
+      <div class="cal-card fi d2">
+        <div class="cal-icon">🏆</div>
+        <div class="cal-title">世界レベルの指導</div>
+        <p class="cal-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家。一線で活躍するプロが直接丁寧に指導。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ④ GROWTH -->
+<section class="growth">
+  <div class="growth-inner">
+    <span class="sec-label fi">WHAT KIDS GAIN</span>
+    <h2 class="sec-h2 fi d1">子どもが手に入れる、6つの力。</h2>
+    <div class="wave-line fi d2"></div>
+    <div class="growth-grid">
+      <div class="growth-card fi">
+        <span class="growth-num">01</span>
+        <span class="growth-icon">🎭</span>
+        <div class="growth-title">表現する勇気</div>
+        <p class="growth-desc">人前で自分を表現することで、内にある感情を解放する力が育まれる。</p>
+      </div>
+      <div class="growth-card fi d1">
+        <span class="growth-num">02</span>
+        <span class="growth-icon">🤝</span>
+        <div class="growth-title">チームワーク</div>
+        <p class="growth-desc">仲間と合わせる喜び。一人じゃできないことが、みんなでできるようになる。</p>
+      </div>
+      <div class="growth-card fi d2">
+        <span class="growth-num">03</span>
+        <span class="growth-icon">🏆</span>
+        <div class="growth-title">本物の自信</div>
+        <p class="growth-desc">舞台でスポットライトを浴びる経験。その達成感は一生消えない。</p>
+      </div>
+      <div class="growth-card fi">
+        <span class="growth-num">04</span>
+        <span class="growth-icon">🌟</span>
+        <div class="growth-title">礼儀と品格</div>
+        <p class="growth-desc">挨拶・礼節・感謝の心。スポーツが育てる、人として大切なもの。</p>
+      </div>
+      <div class="growth-card fi d1">
+        <span class="growth-num">05</span>
+        <span class="growth-icon">💪</span>
+        <div class="growth-title">挑戦する心</div>
+        <p class="growth-desc">「できない」をあきらめない。小さな挑戦の積み重ねが、強い精神力をつくる。</p>
+      </div>
+      <div class="growth-card fi d2">
+        <span class="growth-num">06</span>
+        <span class="growth-icon">❤️</span>
+        <div class="growth-title">一生の仲間</div>
+        <p class="growth-desc">共に汗を流した仲間との絆は、学校では得られない特別なもの。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑤ STAGE -->
+<section class="stage">
+  <div class="stage-hero">
+    <div class="stage-overlay"></div>
+    <div class="stage-content">
+      <h2 class="fi">ステージが、<br><span>この子を変える。</span></h2>
+      <p class="fi d1">本番の舞台。大きな拍手。それは、一生の記憶になる。</p>
+    </div>
+  </div>
+  <div class="stage-photos">
+    <div class="stage-photo fi"    style="background-image: url('stage-ballet.jpg')"></div>
+    <div class="stage-photo fi d1" style="background-image: url('stage-jets.jpg')"></div>
+    <div class="stage-photo fi d2" style="background-image: url('stage-peace.jpg')"></div>
+    <div class="stage-photo fi d3" style="background-image: url('stage-karate.jpg')"></div>
+  </div>
+</section>
+
+
+<!-- ⑥ REASSURE -->
+<section class="reassure">
+  <div class="reassure-inner">
+    <span class="sec-label fi">FOR PARENTS</span>
+    <h2 class="sec-h2 fi d1">はじめてでも、<br>安心してください。</h2>
+    <div class="wave-line fi d2" style="background: linear-gradient(90deg, var(--mustard-lt), var(--orange-lt));"></div>
+    <div class="reassure-grid">
+      <div class="reassure-card fi d1">
+        <span class="reassure-icon">👶</span>
+        <div class="reassure-title">3歳から入会できます</div>
+        <p class="reassure-desc">経験ゼロでも大丈夫。はじめての子専用のカリキュラムで、楽しく一歩ずつ成長できます。</p>
+      </div>
+      <div class="reassure-card fi d2">
+        <span class="reassure-icon">🎓</span>
+        <div class="reassure-title">本物のプロ講師が担当</div>
+        <p class="reassure-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家など、一線で活躍するプロが直接丁寧に指導。</p>
+      </div>
+      <div class="reassure-card fi d3">
+        <span class="reassure-icon">🎁</span>
+        <div class="reassure-title">体験は完全無料</div>
+        <p class="reassure-desc">入会金・入金は一切不要。まず体験してから、お子さまと一緒にゆっくり決めてOKです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VOICES -->
+<section class="voices">
+  <div class="voices-inner">
+    <span class="sec-label fi">PARENT VOICES</span>
+    <h2 class="sec-h2 fi d1">保護者の声</h2>
+    <div class="wave-line fi d2"></div>
+    <div class="voice-grid">
+      <div class="voice-card fi d1">
+        <div class="voice-q">"</div>
+        <p class="voice-text">入会前は人見知りが激しく心配でしたが、今では「次のレッスンいつ？」と毎日楽しみにしています。発表会で堂々と踊る姿を見て、涙が止まりませんでした。</p>
+        <p class="voice-author">バレエクラス · 5歳女の子のお母さま</p>
+      </div>
+      <div class="voice-card fi d2">
+        <div class="voice-q">"</div>
+        <p class="voice-text">空手を通じて礼儀が身につき、学校の先生にも「明るくなった」と言われました。体も強くなり、自分から「もっと練習したい」と言うようになりました。</p>
+        <p class="voice-author">空手クラス · 7歳男の子のお父さま</p>
+      </div>
+      <div class="voice-card fi">
+        <div class="voice-q">"</div>
+        <p class="voice-text">チアで千葉ジェッツの試合に出演したとき、息子が泣きながら「最高だった」と言ってくれました。その言葉が、親として一番うれしかったです。</p>
+        <p class="voice-author">チアダンスクラス · 9歳男の子のお母さま</p>
+      </div>
+      <div class="voice-card fi d1">
+        <div class="voice-q">"</div>
+        <p class="voice-text">先生が子どもの個性を大切にしてくれます。「あなたにはこういう良さがある」と言ってもらえて、娘の自己肯定感がぐんと上がりました。</p>
+        <p class="voice-author">ダンスクラス · 8歳女の子のお母さま</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="partners-inner">
+    <span class="partners-label fi">PARTNER &amp; OFFICIAL PROGRAMS</span>
+    <div class="partners-logos fi d1">
+      <span class="partner-tag">千葉ジェッツ</span>
+      <span class="partner-tag">国際空手道 三浦道場</span>
+      <span class="partner-tag">PEACE ONE</span>
+      <span class="partner-tag">FlexStyle Dance</span>
+      <span class="partner-tag">GOLD'S GYM</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑦ CLASSES -->
+<section class="classes">
+  <div class="classes-inner">
+    <span class="sec-label fi">SCHOOLS</span>
+    <h2 class="sec-h2 fi d1">6つのスクール、<br>どれも体験できます。</h2>
+    <p class="sec-lead fi d2">初回無料体験 · 見学もOK · 入会不要</p>
+
+    <div class="class-grid">
+
+      <div class="class-card fi" id="class-ballet">
+        <div class="class-photo" style="background-image: url('class-ballet.png')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">🩰</span>
+            <span class="class-name">キッズ・ジュニアバレエ</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">3歳〜小6</span>
+            <span class="class-tag day">毎週土曜</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar"><img src="instructor-kawanami.jpg" alt="河波佐結里"></div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">河波 佐結里</strong>
+              <p class="instructor-bio">3歳よりバレエを始める。桧垣バレエ団に入団しソリストとして活躍、ヨーロッパ海外公演にも出演。現在はフリーランスとして舞台にて活躍中。</p>
+            </div>
+          </div>
+          <p class="class-desc">美しい姿勢・柔軟性・リズム感を育みます。集中力・協調性も自然と身につく人気クラス。発表会参加は自由。</p>
+          <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+      <div class="class-card fi d1" id="class-theme-dance">
+        <div class="class-photo" style="background-image: url('class-theme-dance.png')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">🎡</span>
+            <span class="class-name">テーマパークダンス</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">4歳〜</span>
+            <span class="class-tag day">毎週木曜</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar"><img src="instructor-yoko.jpg" alt="YO-KO"></div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">YO-KO</strong>
+              <p class="instructor-bio">元大手テーマパークショーダンサー。テレビ朝日系アイドル振付、元宝塚トップ娘役ソロコンサート振付など多数実績。</p>
+            </div>
+          </div>
+          <p class="class-desc">テーマパークショーで踊られる夢のダンス。想像力と表現力を楽しく伸ばします。</p>
+          <p class="class-price">月会費 <strong>¥7,150〜</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+      <div class="class-card fi" id="class-cheer">
+        <div class="class-photo" style="background-image: url('class-cheer.png')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">📣</span>
+            <span class="class-name">チアダンス（千葉ジェッツ）</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">年少〜中学生</span>
+            <span class="class-tag day">火・金</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar"><img src="instructor-kotone.png" alt="Kotone"></div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">Kotone</strong>
+              <p class="instructor-bio">千葉ジェッツチアスクール担当。「思いやり・応援・笑顔」のチアスピリットで子どもたちを育む。</p>
+            </div>
+          </div>
+          <p class="class-desc">千葉ジェッツのホームゲームで実際に応援に参加！チアスピリットで笑顔と元気を育てます。</p>
+          <p class="class-price">月会費 <strong>¥7,700〜</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+      <div class="class-card fi d1" id="class-street">
+        <div class="class-photo" style="background-image: url('class-street.png')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">🕺</span>
+            <span class="class-name">ストリートダンス</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">4歳〜中学生</span>
+            <span class="class-tag day">火・水</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar"><img src="instructor-hide.jpg" alt="hide"></div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">hide</strong>
+              <p class="instructor-bio">「全力で楽しむ」がモットー。少人数制（定員15名）でじっくり一人ひとりに対応。</p>
+            </div>
+          </div>
+          <p class="class-desc">経験ゼロから始められる少人数制クラス。全力で楽しむことが上達の一番の近道。</p>
+          <p class="class-price">月会費 <strong>¥6,600</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+      <div class="class-card fi" id="class-karate">
+        <div class="class-photo" style="background-image: url('class-karate.png')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">🥋</span>
+            <span class="class-name">空手（三浦道場）</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">キッズ〜大人</span>
+            <span class="class-tag day">毎週火曜</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar"><img src="instructor-sugiura.jpg" alt="杉浦隆一"></div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">杉浦 隆一</strong>
+              <p class="instructor-bio">シカゴで3年間修業後、千葉を中心に空手指導20年。小さな成功体験を積み重ね、子どもたちに本物の自信を育む指導法。社会人には心の健康の場として、第三の居場所を提供。</p>
+            </div>
+          </div>
+          <p class="class-desc">指導歴20年のベテランが直接指導。礼儀・集中力・自信を丁寧に育てます。大人の方の第三の居場所としても。</p>
+          <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+      <div class="class-card fi d1" id="class-theme-ballet">
+        <div class="class-photo" style="background-image: url('class-theme-ballet.jpg')">
+          <div class="class-photo-overlay"></div>
+          <div class="class-photo-label">
+            <span class="class-emoji">👑</span>
+            <span class="class-name">テーマパークバレエ</span>
+          </div>
+        </div>
+        <div class="class-body">
+          <div class="class-tags">
+            <span class="class-tag age">小1〜中高生</span>
+            <span class="class-tag day">毎週水曜</span>
+            <span class="class-tag free">体験無料</span>
+          </div>
+          <div class="instructor-box">
+            <div class="instructor-avatar" style="display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--sand);">👑</div>
+            <div class="instructor-info">
+              <span class="instructor-label">INSTRUCTOR</span>
+              <strong class="instructor-name">NANA</strong>
+              <p class="instructor-bio">バレエの基礎を「楽しく、しっかり」指導。テーマパーク出身のスペシャリスト。</p>
+            </div>
+          </div>
+          <p class="class-desc">ダンスの基礎となるバレエを楽しく本格的に。テーマパーク出身講師が丁寧に指導します。</p>
+          <p class="class-price">月会費 <strong>¥7,150〜</strong></p>
+          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑧ FAQ -->
+<section class="faq-sec">
+  <div class="faq-inner">
+    <span class="sec-label fi">FAQ</span>
+    <h2 class="sec-h2 fi d1">よくあるご質問</h2>
+    <div class="wave-line fi d2"></div>
+
+    <div class="faq-list fi d2">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">未経験でも大丈夫ですか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">はい、まったく問題ありません。各クラスに初心者向けのカリキュラムをご用意しており、経験ゼロから楽しく始められます。まずは体験レッスンでお確かめください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">何歳から入会できますか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">バレエは3歳から、チアダンスは年少（3〜4歳）から、ストリートダンス・テーマパークダンスは4歳からご入会いただけます。空手はキッズから大人まで幅広く対応しています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">体験レッスンは本当に無料ですか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">はい、初回体験レッスンは完全無料です（空手のみ2回目以降500円）。入会金・月会費などは一切発生しません。体験後に入会するかどうかをゆっくり決めていただけます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">複数のクラスを掛け持ちできますか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">もちろん可能です。複数クラスを組み合わせて通っているお子さまもたくさんいらっしゃいます。スケジュールについてはお気軽にご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">発表会への参加は必須ですか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">いいえ、発表会の参加は任意です。ご家庭のご都合やお子さまのペースに合わせて、無理なく続けていただけます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-inner">見学だけでもできますか？</span>
+          <span class="faq-icon">＋</span>
+        </div>
+        <div class="faq-a" style="display:none;">はい、見学は随時受け付けています。まずどんな雰囲気か見てから判断したい、というお気持ちもよく理解できます。お気軽にお電話かフォームからご連絡ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑨ CTA BOTTOM -->
+<section class="cta-bottom">
+  <span class="cta-pre fi">FREE TRIAL</span>
+  <h2 class="cta-h2 fi d1">
+    あの笑顔を、<br>見に来てください。
+  </h2>
+  <p class="cta-sub fi d2">
+    入会不要、入金不要。<br>
+    お子さまと一緒に、まず体験してみてください。
+  </p>
+  <div class="fi d3">
+    <a class="cta-main-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
+      無料で体験してみる！
+    </a>
+    <p class="cta-note">初回完全無料 · 所要時間45〜60分 · 見学もOK</p>
+  </div>
+  <p class="cta-tel fi d4">
+    お電話でのご予約・お問い合わせ
+    <a href="tel:0474952525">047-495-2525</a>
+  </p>
+</section>
+
+
+<footer>
+  <p>GOLD'S GYM 南船橋千葉 キッズスクール</p>
+  <p>千葉県船橋市浜町2-1-1 ビビット南船橋 3F</p>
+  <p><a href="tel:0474952525">047-495-2525</a> · <a href="https://www.goldsgym.jp/shop/12135/" target="_blank" rel="noopener">公式サイト</a></p>
+  <p style="margin-top:14px;">&copy; 2025 GOLD'S GYM MINAMIFUNABASHI CHIBA. All Rights Reserved.</p>
+</footer>
+
+
+<a class="float-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
+  無料で体験してみる！ →
+</a>
+
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+  function toggleFaq(q) {
+    const a = q.parentElement.querySelector('.faq-a');
+    const icon = q.querySelector('.faq-icon');
+    const open = a.style.display === 'block';
+    a.style.display = open ? 'none' : 'block';
+    icon.textContent = open ? '＋' : '－';
+  }
+</script>
+</body>
+</html>
