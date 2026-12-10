@@ -46,12 +46,12 @@
     .oswald { font-family: 'Oswald', sans-serif; }
 
     /* ─── FADE-IN ─── */
-    .js-motion .fi {
+    .js-motion .motion-reveal {
       opacity: 0; transform: translateY(20px);
       transition: opacity 0.66s cubic-bezier(0.22,1,0.36,1),
                   transform 0.66s cubic-bezier(0.22,1,0.36,1);
     }
-    .js-motion .fi.up { opacity: 1; transform: none; }
+    .js-motion .motion-reveal.up { opacity: 1; transform: none; }
     .fi.d1 { transition-delay: 0.07s; }
     .fi.d2 { transition-delay: 0.14s; }
     .fi.d3 { transition-delay: 0.21s; }
@@ -717,7 +717,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-wave svg { animation: none; }
-      .js-motion .fi, .js-motion .fi.up { opacity: 1; transform: none; transition: none; }
+      .js-motion .motion-reveal, .js-motion .motion-reveal.up { opacity: 1; transform: none; transition: none; }
       .sport-badge, .sport-badge-img, .growth-card, .nav-cta, .hero-cta, .cta-main-btn, .float-cta {
         animation: none; transition: none;
       }
@@ -725,6 +725,16 @@
       .sport-badge:hover .sport-badge-img { transform: none; }
       html { scroll-behavior: auto; }
     }
+
+    /* Editorial guardrail: use real photos and only sourced quotes.
+       Avoid decorative card grids or movement that delays finding a class or booking. */
+    .hero-badge::before { content: none; }
+    .story-caption { margin: 0; padding: 12px 20px 24px; text-align: center; font-size: 13px; color: var(--text); }
+    .identity-tag { font-family: inherit; font-size: clamp(23px, 4.2vw, 34px); letter-spacing: 0; }
+    .identity-sub { margin-bottom: 28px; }
+    .class-card { box-shadow: none; border: 1px solid var(--sand-dk); }
+    .reassure .wave-line { background: var(--cream) !important; }
+    .cta-bg { background: none; }
 </style>
 </head>
 <body>
@@ -797,20 +807,19 @@
 <section class="hero">
   <div class="hero-bg" id="heroBg"></div>
   <div class="hero-content">
-    <span class="hero-badge fi">KIDS SCHOOL &nbsp;南船橋千葉&nbsp; 無料体験受付中</span>
+    <span class="hero-badge">ゴールドジム南船橋千葉店</span>
     <h1 class="hero-h1 fi d1">
-      うちの子、<br>こんな顔するんだ。
-      <em>—— その瞬間が、一生の宝になる。</em>
+      南船橋の<br>キッズスクール
     </h1>
     <p class="hero-sub fi d2">
-      バレエ・チアダンス・ストリートダンス・空手…<br>
-      本物のプロが、子どもたちを主役にする。
+      バレエ・ダンス・空手など、全6クラス。<br>
+      初めての方は、1回無料で体験できます。
     </p>
     <div class="fi d3">
       <a class="hero-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
-        無料で体験してみる！
+        無料体験を予約する
       </a>
-      <p class="hero-note">初回完全無料 · 入会不要 · 見学もOK</p>
+      <p class="hero-note">入会不要・見学もできます</p>
     </div>
   </div>
   <div class="hero-wave">
@@ -824,34 +833,8 @@
 <!-- IDENTITY BAR -->
 <section class="identity">
   <div class="identity-inner">
-    <div class="identity-tag fi oswald">
-      RESULTS FOR <span>EVERYBODY.</span>
-    </div>
-    <!-- SP版（スマホのみ） -->
-    <p class="identity-sub fi d1 sp-text">
-      はじめて舞台に立った子どもだけが知る、<br>
-      あの感覚がある。<br>
-      緊張で震える足。客席を埋める大勢の目。<br>
-      それでも音楽が流れ、体が動き出した瞬間——<br>
-      「自分はやれる」という確信が、<br>
-      この子の中に生まれる。<br><br>
-      ベニスビーチで生まれた世界トップレベルのジムが<br>
-      60年以上磨いてきたのは、<br>
-      「全ての人に結果を」という、<br>
-      たった一つの信念。<br>
-      それが今、子どもたちのスクールへ。
-    </p>
-    <!-- PC版（640px以上のみ） -->
-    <p class="identity-sub fi d1 pc-text">
-      はじめて舞台に立った子どもだけが知る、あの感覚がある。<br>
-      緊張で震える足。客席を埋める大勢の目。<br>
-      それでも音楽が流れ、体が動き出した瞬間——<br>
-      「自分はやれる」という確信が、この子の中に生まれる。<br><br>
-      ベニスビーチで生まれた世界トップレベルのジムが<br>
-      60年以上磨いてきたのは、「全ての人に結果を」という、<br>
-      たった一つの信念。<br>
-      それが今、子どもたちのスクールへ。
-    </p>
+    <h2 class="identity-tag">気になるクラスを選ぶ</h2>
+    <p class="identity-sub">写真を押すと、対象年齢・曜日・月会費を確認できます。</p>
     <div class="sport-badges fi d2">
       <a class="sport-badge" href="#class-ballet">
         <div class="sport-badge-img" style="background-image: url('class-ballet.png'); background-size: auto 120%; background-position: center 30%;"></div>
@@ -888,233 +871,13 @@
 </section>
 
 
-<!-- ② WORLD VIEW -->
-<section class="philosophy">
-  <div class="philosophy-inner">
-    <span class="sec-label fi">OUR PHILOSOPHY</span>
-    <h2 class="phil-h2 fi d1">
-      これは「習い事」じゃない。<br>
-      <strong>人生の経験</strong>だ。
-    </h2>
-    <p class="phil-body fi d2">
-      舞台に立つ。大勢の前で輝く。<br>
-      仲間と声を合わせる。<br>
-      汗をかいて、笑って、泣いて。<br><br>
-      その一つひとつが、この子の「強さ」になる。<br>
-      勉強では手に入らない、本物の自信をここで。
-    </p>
-  </div>
-</section>
-
-
-<!-- ③ STORY -->
-<section class="story">
-  <div class="story-prose">
-    <p class="fi">
-      最初は恥ずかしがって、<br>端っこにいた子が——
-    </p>
-    <p class="fi d1">
-      3ヶ月後、<strong>ステージの真ん中</strong>で、<br>
-      満面の笑みを見せた。
-    </p>
-    <p class="fi d2">
-      その笑顔を見て、思った。<br>
-      <strong>「この子には、もっと大きな世界がある」</strong>と。
-    </p>
-  </div>
-
-  <div class="story-img fi" style="background-image: url('jets-slr.png')"></div>
-
-  <div class="story-prose">
-    <p class="fi">
-      子どもたちには、<br><strong>「できた」という感覚</strong>が必要だ。
-    </p>
-    <p class="fi d1">
-      それが積み重なって、<br><strong>「ぼくにも、わたしにもできる」</strong>に変わる。
-    </p>
-  </div>
-</section>
-
-
-<!-- WHY / CALIFORNIA -->
-<section class="california">
-  <div class="cal-inner">
-    <span class="sec-label fi">WHY CHOOSE US</span>
-    <h2 class="cal-h2 fi d1">
-      <span>Confidence. Expression.<br>Community. Elite Coaching.</span><br>
-      子どもが輝く4つの理由。
-    </h2>
-    <div class="cal-grid">
-      <div class="cal-card fi d1">
-        <div class="cal-icon"><svg class="line-icon"><use href="#icon-spotlight"></use></svg></div>
-        <div class="cal-title">本物の自信</div>
-        <p class="cal-desc">舞台でスポットライトを浴びる経験。小さな「できた」が積み重なって、揺るぎない自信になる。</p>
-      </div>
-      <div class="cal-card fi d2">
-        <div class="cal-icon"><svg class="line-icon"><use href="#icon-expression"></use></svg></div>
-        <div class="cal-title">表現する力</div>
-        <p class="cal-desc">人前で自分を表現する喜び。内にある感情を解放する力が、ここで育まれる。</p>
-      </div>
-      <div class="cal-card fi d1">
-        <div class="cal-icon"><svg class="line-icon"><use href="#icon-community"></use></svg></div>
-        <div class="cal-title">一生の仲間</div>
-        <p class="cal-desc">共に汗を流した仲間との絆。学校では得られない、本物のコミュニティがここにある。</p>
-      </div>
-      <div class="cal-card fi d2">
-        <div class="cal-icon"><svg class="line-icon"><use href="#icon-award"></use></svg></div>
-        <div class="cal-title">世界レベルの指導</div>
-        <p class="cal-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家。一線で活躍するプロが直接丁寧に指導。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ④ GROWTH -->
-<section class="growth">
-  <div class="growth-inner">
-    <span class="sec-label fi">WHAT KIDS GAIN</span>
-    <h2 class="sec-h2 fi d1">子どもが手に入れる、6つの力。</h2>
-    <div class="wave-line fi d2"></div>
-    <div class="growth-grid">
-      <div class="growth-card fi">
-        <span class="growth-num">01</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-expression"></use></svg></span>
-        <div class="growth-title">表現する勇気</div>
-        <p class="growth-desc">人前で自分を表現することで、内にある感情を解放する力が育まれる。</p>
-      </div>
-      <div class="growth-card fi d1">
-        <span class="growth-num">02</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-community"></use></svg></span>
-        <div class="growth-title">チームワーク</div>
-        <p class="growth-desc">仲間と合わせる喜び。一人じゃできないことが、みんなでできるようになる。</p>
-      </div>
-      <div class="growth-card fi d2">
-        <span class="growth-num">03</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-award"></use></svg></span>
-        <div class="growth-title">本物の自信</div>
-        <p class="growth-desc">舞台でスポットライトを浴びる経験。<br>その達成感は一生消えない。</p>
-      </div>
-      <div class="growth-card fi">
-        <span class="growth-num">04</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-star"></use></svg></span>
-        <div class="growth-title">礼儀と品格</div>
-        <p class="growth-desc">挨拶・礼節・感謝の心。スポーツが育てる、人として大切なもの。</p>
-      </div>
-      <div class="growth-card fi d1">
-        <span class="growth-num">05</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-challenge"></use></svg></span>
-        <div class="growth-title">挑戦する心</div>
-        <p class="growth-desc">「できない」をあきらめない。小さな挑戦の積み重ねが、強い精神力をつくる。</p>
-      </div>
-      <div class="growth-card fi d2">
-        <span class="growth-num">06</span>
-        <span class="growth-icon"><svg class="line-icon"><use href="#icon-heart"></use></svg></span>
-        <div class="growth-title">一生の仲間</div>
-        <p class="growth-desc">共に汗を流した仲間との絆は、学校では得られない特別なもの。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ⑤ STAGE -->
-<section class="stage">
-  <div class="stage-hero">
-    <div class="stage-overlay"></div>
-    <div class="stage-content">
-      <h2 class="fi">ステージが、<br><span>この子を変える。</span></h2>
-      <p class="fi d1">本番の舞台。大きな拍手。それは、一生の記憶になる。</p>
-    </div>
-  </div>
-  <div class="stage-photos">
-    <div class="stage-photo fi"    style="background-image: url('stage-ballet.jpg')"></div>
-    <div class="stage-photo fi d1" style="background-image: url('stage-jets.jpg')"></div>
-    <div class="stage-photo fi d2" style="background-image: url('stage-peace.jpg')"></div>
-    <div class="stage-photo fi d3" style="background-image: url('stage-karate.jpg')"></div>
-  </div>
-</section>
-
-
-<!-- ⑥ REASSURE -->
-<section class="reassure">
-  <div class="reassure-inner">
-    <span class="sec-label fi">FOR PARENTS</span>
-    <h2 class="sec-h2 fi d1">はじめてでも、<br>安心してください。</h2>
-    <div class="wave-line fi d2" style="background: linear-gradient(90deg, var(--mustard-lt), var(--orange-lt));"></div>
-    <div class="reassure-grid">
-      <div class="reassure-card fi d1">
-        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-child"></use></svg></span>
-        <div class="reassure-title">3歳から入会できます</div>
-        <p class="reassure-desc">経験ゼロでも大丈夫。はじめての子専用のカリキュラムで、楽しく一歩ずつ成長できます。</p>
-      </div>
-      <div class="reassure-card fi d2">
-        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-coach"></use></svg></span>
-        <div class="reassure-title">本物のプロ講師が担当</div>
-        <p class="reassure-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家など、一線で活躍するプロが直接丁寧に指導。</p>
-      </div>
-      <div class="reassure-card fi d3">
-        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-gift"></use></svg></span>
-        <div class="reassure-title">体験は完全無料</div>
-        <p class="reassure-desc">入会金・入金は一切不要。まず体験してから、お子さまと一緒にゆっくり決めてOKです。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- VOICES -->
-<section class="voices">
-  <div class="voices-inner">
-    <span class="sec-label fi">PARENT VOICES</span>
-    <h2 class="sec-h2 fi d1">保護者の声</h2>
-    <div class="wave-line fi d2"></div>
-    <div class="voice-grid">
-      <div class="voice-card fi d1">
-        <div class="voice-q">"</div>
-        <p class="voice-text">入会前は人見知りが激しく心配でしたが、今では「次のレッスンいつ？」と毎日楽しみにしています。発表会で堂々と踊る姿を見て、涙が止まりませんでした。</p>
-        <p class="voice-author">バレエクラス · 5歳女の子のお母さま</p>
-      </div>
-      <div class="voice-card fi d2">
-        <div class="voice-q">"</div>
-        <p class="voice-text">空手を通じて礼儀が身につき、学校の先生にも「明るくなった」と言われました。体も強くなり、自分から「もっと練習したい」と言うようになりました。</p>
-        <p class="voice-author">空手クラス · 7歳男の子のお父さま</p>
-      </div>
-      <div class="voice-card fi">
-        <div class="voice-q">"</div>
-        <p class="voice-text">チアで千葉ジェッツの試合に出演したとき、息子が泣きながら「最高だった」と言ってくれました。その言葉が、親として一番うれしかったです。</p>
-        <p class="voice-author">チアダンスクラス · 9歳男の子のお母さま</p>
-      </div>
-      <div class="voice-card fi d1">
-        <div class="voice-q">"</div>
-        <p class="voice-text">先生が子どもの個性を大切にしてくれます。「あなたにはこういう良さがある」と言ってもらえて、娘の「私にもできる」という気持ちがぐんと育ちました。</p>
-        <p class="voice-author">ダンスクラス · 8歳女の子のお母さま</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- PARTNERS -->
-<section class="partners">
-  <div class="partners-inner">
-    <span class="partners-label fi">PARTNER &amp; OFFICIAL PROGRAMS</span>
-    <div class="partners-logos fi d1">
-      <span class="partner-tag">千葉ジェッツ</span>
-      <span class="partner-tag">国際空手道 三浦道場</span>
-      <span class="partner-tag">PEACE ONE</span>
-      <span class="partner-tag">FlexStyle Dance</span>
-      <span class="partner-tag">バレエ</span>
-    </div>
-  </div>
-</section>
 
 
 <!-- ⑦ CLASSES -->
 <section class="classes">
   <div class="classes-inner">
-    <span class="sec-label fi">SCHOOLS</span>
-    <h2 class="sec-h2 fi d1">6つのスクール、<br>どれも体験できます。</h2>
+
+    <h2 class="sec-h2 fi d1">クラス・曜日・月会費</h2>
     <p class="sec-lead fi d2">初回無料体験 · 見学もOK · 入会不要</p>
 
     <div class="class-grid">
@@ -1123,7 +886,7 @@
         <div class="class-photo" style="background-image: url('class-ballet.png'); background-size: 116% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">🩰</span>
+
             <span class="class-name">キッズ・ジュニアバレエ</span>
           </div>
         </div>
@@ -1151,7 +914,7 @@
         <div class="class-photo" style="background-image: url('class-theme-dance.png'); background-size: 112% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">🎡</span>
+
             <span class="class-name">テーマパークダンス</span>
           </div>
         </div>
@@ -1179,7 +942,7 @@
         <div class="class-photo" style="background-image: url('class-cheer.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">📣</span>
+
             <span class="class-name">チアダンス（千葉ジェッツ）</span>
           </div>
         </div>
@@ -1207,7 +970,7 @@
         <div class="class-photo" style="background-image: url('class-street.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">🕺</span>
+
             <span class="class-name">ストリートダンス</span>
           </div>
         </div>
@@ -1235,7 +998,7 @@
         <div class="class-photo" style="background-image: url('class-karate.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">🥋</span>
+
             <span class="class-name">空手（三浦道場）</span>
           </div>
         </div>
@@ -1263,7 +1026,7 @@
         <div class="class-photo" style="background-image: url('class-theme-ballet.jpg')">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
-            <span class="class-emoji">👑</span>
+
             <span class="class-name">テーマパークバレエ</span>
           </div>
         </div>
@@ -1292,10 +1055,79 @@
 </section>
 
 
+<section class="story" aria-label="チアダンスの活動写真">
+  <div class="story-img" style="background-image: url('jets-slr.png')" role="img" aria-label="チアダンスの活動風景"></div>
+  <p class="story-caption">チアダンス（千葉ジェッツ）の活動風景</p>
+</section>
+
+
+
+
+<!-- ⑤ STAGE -->
+<section class="stage">
+  <div class="stage-hero">
+    <div class="stage-overlay"></div>
+    <div class="stage-content">
+      <h2>発表会・ステージの写真</h2>
+      <p class="fi d1">参加は任意です。クラスごとの詳細は体験時にご案内します。</p>
+    </div>
+  </div>
+  <div class="stage-photos">
+    <div class="stage-photo fi"    style="background-image: url('stage-ballet.jpg')"></div>
+    <div class="stage-photo fi d1" style="background-image: url('stage-jets.jpg')"></div>
+    <div class="stage-photo fi d2" style="background-image: url('stage-peace.jpg')"></div>
+    <div class="stage-photo fi d3" style="background-image: url('stage-karate.jpg')"></div>
+  </div>
+</section>
+
+
+<!-- ⑥ REASSURE -->
+<section class="reassure">
+  <div class="reassure-inner">
+
+    <h2 class="sec-h2 fi d1">初めて体験する方へ</h2>
+    <div class="wave-line fi d2" style="background: linear-gradient(90deg, var(--mustard-lt), var(--orange-lt));"></div>
+    <div class="reassure-grid">
+      <div class="reassure-card fi d1">
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-child"></use></svg></span>
+        <div class="reassure-title">3歳から入会できます</div>
+        <p class="reassure-desc">経験ゼロでも大丈夫。はじめての子専用のカリキュラムで、楽しく一歩ずつ成長できます。</p>
+      </div>
+      <div class="reassure-card fi d2">
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-coach"></use></svg></span>
+        <div class="reassure-title">クラスごとに担当講師がいます</div>
+        <p class="reassure-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家など、一線で活躍するプロが直接丁寧に指導。</p>
+      </div>
+      <div class="reassure-card fi d3">
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-gift"></use></svg></span>
+        <div class="reassure-title">初回体験は無料</div>
+        <p class="reassure-desc">入会金・入金は一切不要。まず体験してから、お子さまと一緒にゆっくり決めてOKです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="partners-inner">
+    <span class="partners-label fi">PARTNER &amp; OFFICIAL PROGRAMS</span>
+    <div class="partners-logos fi d1">
+      <span class="partner-tag">千葉ジェッツ</span>
+      <span class="partner-tag">国際空手道 三浦道場</span>
+      <span class="partner-tag">PEACE ONE</span>
+      <span class="partner-tag">FlexStyle Dance</span>
+      <span class="partner-tag">バレエ</span>
+    </div>
+  </div>
+</section>
+
+
 <!-- ⑧ FAQ -->
 <section class="faq-sec">
   <div class="faq-inner">
-    <span class="sec-label fi">FAQ</span>
+
     <h2 class="sec-h2 fi d1">よくあるご質問</h2>
     <div class="wave-line fi d2"></div>
 
@@ -1349,17 +1181,17 @@
 
 <!-- ⑨ CTA BOTTOM -->
 <section class="cta-bottom">
-  <span class="cta-pre fi">FREE TRIAL</span>
+
   <h2 class="cta-h2 fi d1">
-    あの笑顔を、<br>見に来てください。
+    キッズスクールの<br>無料体験を予約
   </h2>
   <p class="cta-sub fi d2">
-    入会不要、入金不要。<br>
-    お子さまと一緒に、まず体験してみてください。
+    予約フォームから気になるクラスをお知らせください。<br>
+    見学については、お電話でもご案内します。
   </p>
   <div class="fi d3">
     <a class="cta-main-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
-      無料で体験してみる！
+      無料体験を予約する
     </a>
     <p class="cta-note">初回完全無料 · 所要時間45〜60分 · 見学もOK</p>
   </div>
@@ -1380,7 +1212,7 @@
 
 
 <a class="float-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">
-  無料で体験してみる！ →
+  無料体験を予約する →
 </a>
 
 
@@ -1396,7 +1228,10 @@
         if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); }
       });
     }, { threshold: 0.06, rootMargin: '0px 0px -22px 0px' });
-    document.querySelectorAll('.fi').forEach(el => io.observe(el));
+    document.querySelectorAll('.story-img, .stage-photo').forEach(el => {
+      el.classList.add('motion-reveal');
+      io.observe(el);
+    });
     document.documentElement.classList.add('js-motion');
   }
 
