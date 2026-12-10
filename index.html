@@ -69,14 +69,30 @@
       box-shadow: 0 1px 0 rgba(42,31,15,0.1);
     }
     .nav-logo {
-      font-family: 'Oswald', sans-serif;
-      color: var(--ocean-dk); font-weight: 700; font-size: 16px;
-      letter-spacing: 0.06em; text-decoration: none; line-height: 1.25;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--ocean-dk); text-decoration: none; line-height: 1.2;
     }
-    .nav-logo span {
+    .nav-logo-mark {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: block; flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(42,31,15,0.12));
+    }
+    .nav-logo-main {
+      display: block; font-family: 'Oswald', sans-serif;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    .nav-logo-sub {
       display: block; font-family: 'Zen Kaku Gothic New', sans-serif;
       color: var(--text-lt); font-size: 10px; font-weight: 400;
       letter-spacing: 0.06em;
+    }
+    @media (max-width: 520px) {
+      .nav { padding: 12px 16px; }
+      .nav-logo { gap: 8px; }
+      .nav-logo-mark { width: 38px; height: 38px; }
+      .nav-logo-main { font-size: 12px; letter-spacing: 0.06em; }
+      .nav-logo-sub { font-size: 9px; }
+      .nav-cta { font-size: 12px; padding: 9px 16px; }
     }
     .nav-cta {
       background: var(--orange); color: var(--white); font-weight: 900;
@@ -337,7 +353,15 @@
       width: 60px; height: 60px; border-radius: 50%;
       background: linear-gradient(135deg, var(--ocean-lt), var(--ocean-dk));
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px; margin: 0 auto 20px;
+      color: rgba(255,255,255,0.82); margin: 0 auto 20px;
+    }
+    .line-icon {
+      width: 32px; height: 32px; display: block;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .line-icon .soft-fill {
+      fill: currentColor; stroke: none; opacity: 0.16;
     }
     .cal-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
     .cal-desc { font-size: 13px; color: var(--text-mid); line-height: 1.8; }
@@ -366,7 +390,12 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
       color: var(--orange); margin-bottom: 18px;
     }
-    .growth-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .growth-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+      color: rgba(26,95,140,0.58); background: rgba(26,95,140,0.07);
+    }
+    .growth-icon .line-icon { width: 28px; height: 28px; stroke-width: 1.7; }
     .growth-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
     .growth-desc { font-size: 13px; color: var(--text-mid); line-height: 1.8; }
 
@@ -429,7 +458,12 @@
       transition: background 0.25s;
     }
     .reassure-card:hover { background: rgba(255,255,255,0.12); }
-    .reassure-icon { font-size: 38px; margin-bottom: 20px; display: block; }
+    .reassure-icon {
+      width: 54px; height: 54px; border-radius: 50%;
+      margin-bottom: 20px; display: flex; align-items: center; justify-content: center;
+      color: rgba(240,184,48,0.82); background: rgba(240,184,48,0.1);
+    }
+    .reassure-icon .line-icon { width: 31px; height: 31px; stroke-width: 1.7; }
     .reassure-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--white); }
     .reassure-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.85; }
 
@@ -659,12 +693,66 @@
   </style>
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute; overflow:hidden;">
+  <symbol id="icon-spotlight" viewBox="0 0 32 32">
+    <path class="soft-fill" d="M8 9h16v12H8z"/>
+    <path d="M8 21h16M10 9h12M9 9v12M23 9v12"/>
+    <path d="M16 11v8M12 13l8 4M20 13l-8 4"/>
+    <path d="M12 24h8M14 21l-2 3M18 21l2 3"/>
+  </symbol>
+  <symbol id="icon-expression" viewBox="0 0 32 32">
+    <path class="soft-fill" d="M9 8c4 0 6 2 6 2v9s-2 3-6 3-6-3-6-3V10s2-2 6-2Z"/>
+    <path d="M9 8c4 0 6 2 6 2v9s-2 3-6 3-6-3-6-3V10s2-2 6-2Z"/>
+    <path d="M7 13h.1M11 13h.1M6.5 17c1.6 1.2 3.4 1.2 5 0"/>
+    <path d="M21 10c4 0 6 2 6 2v8s-2 3-6 3-6-3-6-3"/>
+    <path d="M19 15h.1M23 15h.1M19 20c1.4-1 3.4-1 5 0"/>
+  </symbol>
+  <symbol id="icon-community" viewBox="0 0 32 32">
+    <path d="M9 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+    <path d="M3 25c1-4 3.5-6 6-6s5 2 6 6M17 25c1-4 3.5-6 6-6s5 2 6 6"/>
+    <path d="M13 17c1.8 1.5 4.2 1.5 6 0"/>
+  </symbol>
+  <symbol id="icon-award" viewBox="0 0 32 32">
+    <path class="soft-fill" d="M10 6h12v5a6 6 0 0 1-12 0z"/>
+    <path d="M10 6h12v5a6 6 0 0 1-12 0V6ZM8 8H5v2a5 5 0 0 0 5 5M24 8h3v2a5 5 0 0 1-5 5"/>
+    <path d="M16 17v6M12 26h8M13 23h6"/>
+  </symbol>
+  <symbol id="icon-star" viewBox="0 0 32 32">
+    <path class="soft-fill" d="m16 5 3 7 7 .6-5.3 4.7 1.6 7-6.3-3.7-6.3 3.7 1.6-7L6 12.6l7-.6z"/>
+    <path d="m16 5 3 7 7 .6-5.3 4.7 1.6 7-6.3-3.7-6.3 3.7 1.6-7L6 12.6l7-.6L16 5Z"/>
+  </symbol>
+  <symbol id="icon-challenge" viewBox="0 0 32 32">
+    <path d="M10 24V11M10 11c2-3 5-3 7-1s5 1 6-1v10c-1 2-4 3-6 1s-5-2-7 1"/>
+    <path d="M7 26h7"/>
+  </symbol>
+  <symbol id="icon-heart" viewBox="0 0 32 32">
+    <path class="soft-fill" d="M16 25s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12Z"/>
+    <path d="M16 25s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12Z"/>
+  </symbol>
+  <symbol id="icon-child" viewBox="0 0 32 32">
+    <path d="M16 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM8 27c.8-5 3.8-8 8-8s7.2 3 8 8"/>
+    <path d="M11 9c2.5 1.5 7.5 1.5 10 0"/>
+  </symbol>
+  <symbol id="icon-coach" viewBox="0 0 32 32">
+    <path d="M10 25h12M13 25V12h6v13"/>
+    <path d="M16 12V6M10 10l6-4 6 4"/>
+    <path d="M8 16h16M8 20h16"/>
+  </symbol>
+  <symbol id="icon-gift" viewBox="0 0 32 32">
+    <path class="soft-fill" d="M7 14h18v12H7z"/>
+    <path d="M7 14h18v12H7zM5 10h22v4H5zM16 10v16"/>
+    <path d="M16 10s-5 0-5-3a2.5 2.5 0 0 1 5 0v3ZM16 10s5 0 5-3a2.5 2.5 0 0 0-5 0v3Z"/>
+  </symbol>
+</svg>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
   <a class="nav-logo" href="#">
-    GOLD'S GYM MINAMIFUNABASHI
-    <span>キッズスクール</span>
+    <img class="nav-logo-mark" src="goldsgym-logo.png" alt="GOLD'S GYM">
+    <span>
+      <span class="nav-logo-main">MINAMIFUNABASHI CHIBA</span>
+      <span class="nav-logo-sub">キッズスクール</span>
+    </span>
   </a>
   <a class="nav-cta" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">無料体験に申し込む</a>
 </nav>
@@ -800,14 +888,14 @@
     </p>
   </div>
 
-  <div class="story-img fi" style="background-image: url('hero-jets.jpg')"></div>
+  <div class="story-img fi" style="background-image: url('jets-slr.png')"></div>
 
   <div class="story-prose">
     <p class="fi">
       子どもたちには、<br><strong>「できた」という感覚</strong>が必要だ。
     </p>
     <p class="fi d1">
-      それが積み重なって、<br>揺るぎない<strong>自己肯定感</strong>になる。
+      それが積み重なって、<br><strong>「ぼくにも、わたしにもできる」</strong>に変わる。
     </p>
   </div>
 </section>
@@ -823,22 +911,22 @@
     </h2>
     <div class="cal-grid">
       <div class="cal-card fi d1">
-        <div class="cal-icon">🌅</div>
+        <div class="cal-icon"><svg class="line-icon"><use href="#icon-spotlight"></use></svg></div>
         <div class="cal-title">本物の自信</div>
         <p class="cal-desc">舞台でスポットライトを浴びる経験。小さな「できた」が積み重なって、揺るぎない自信になる。</p>
       </div>
       <div class="cal-card fi d2">
-        <div class="cal-icon">🎭</div>
+        <div class="cal-icon"><svg class="line-icon"><use href="#icon-expression"></use></svg></div>
         <div class="cal-title">表現する力</div>
         <p class="cal-desc">人前で自分を表現する喜び。内にある感情を解放する力が、ここで育まれる。</p>
       </div>
       <div class="cal-card fi d1">
-        <div class="cal-icon">🤝</div>
+        <div class="cal-icon"><svg class="line-icon"><use href="#icon-community"></use></svg></div>
         <div class="cal-title">一生の仲間</div>
         <p class="cal-desc">共に汗を流した仲間との絆。学校では得られない、本物のコミュニティがここにある。</p>
       </div>
       <div class="cal-card fi d2">
-        <div class="cal-icon">🏆</div>
+        <div class="cal-icon"><svg class="line-icon"><use href="#icon-award"></use></svg></div>
         <div class="cal-title">世界レベルの指導</div>
         <p class="cal-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家。一線で活躍するプロが直接丁寧に指導。</p>
       </div>
@@ -856,37 +944,37 @@
     <div class="growth-grid">
       <div class="growth-card fi">
         <span class="growth-num">01</span>
-        <span class="growth-icon">🎭</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-expression"></use></svg></span>
         <div class="growth-title">表現する勇気</div>
         <p class="growth-desc">人前で自分を表現することで、内にある感情を解放する力が育まれる。</p>
       </div>
       <div class="growth-card fi d1">
         <span class="growth-num">02</span>
-        <span class="growth-icon">🤝</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-community"></use></svg></span>
         <div class="growth-title">チームワーク</div>
         <p class="growth-desc">仲間と合わせる喜び。一人じゃできないことが、みんなでできるようになる。</p>
       </div>
       <div class="growth-card fi d2">
         <span class="growth-num">03</span>
-        <span class="growth-icon">🏆</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-award"></use></svg></span>
         <div class="growth-title">本物の自信</div>
-        <p class="growth-desc">舞台でスポットライトを浴びる経験。その達成感は一生消えない。</p>
+        <p class="growth-desc">舞台でスポットライトを浴びる経験。<br>その達成感は一生消えない。</p>
       </div>
       <div class="growth-card fi">
         <span class="growth-num">04</span>
-        <span class="growth-icon">🌟</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-star"></use></svg></span>
         <div class="growth-title">礼儀と品格</div>
         <p class="growth-desc">挨拶・礼節・感謝の心。スポーツが育てる、人として大切なもの。</p>
       </div>
       <div class="growth-card fi d1">
         <span class="growth-num">05</span>
-        <span class="growth-icon">💪</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-challenge"></use></svg></span>
         <div class="growth-title">挑戦する心</div>
         <p class="growth-desc">「できない」をあきらめない。小さな挑戦の積み重ねが、強い精神力をつくる。</p>
       </div>
       <div class="growth-card fi d2">
         <span class="growth-num">06</span>
-        <span class="growth-icon">❤️</span>
+        <span class="growth-icon"><svg class="line-icon"><use href="#icon-heart"></use></svg></span>
         <div class="growth-title">一生の仲間</div>
         <p class="growth-desc">共に汗を流した仲間との絆は、学校では得られない特別なもの。</p>
       </div>
@@ -921,17 +1009,17 @@
     <div class="wave-line fi d2" style="background: linear-gradient(90deg, var(--mustard-lt), var(--orange-lt));"></div>
     <div class="reassure-grid">
       <div class="reassure-card fi d1">
-        <span class="reassure-icon">👶</span>
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-child"></use></svg></span>
         <div class="reassure-title">3歳から入会できます</div>
         <p class="reassure-desc">経験ゼロでも大丈夫。はじめての子専用のカリキュラムで、楽しく一歩ずつ成長できます。</p>
       </div>
       <div class="reassure-card fi d2">
-        <span class="reassure-icon">🎓</span>
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-coach"></use></svg></span>
         <div class="reassure-title">本物のプロ講師が担当</div>
         <p class="reassure-desc">テーマパーク出身・プロダンサー・指導歴20年の空手家など、一線で活躍するプロが直接丁寧に指導。</p>
       </div>
       <div class="reassure-card fi d3">
-        <span class="reassure-icon">🎁</span>
+        <span class="reassure-icon"><svg class="line-icon"><use href="#icon-gift"></use></svg></span>
         <div class="reassure-title">体験は完全無料</div>
         <p class="reassure-desc">入会金・入金は一切不要。まず体験してから、お子さまと一緒にゆっくり決めてOKです。</p>
       </div>
@@ -964,7 +1052,7 @@
       </div>
       <div class="voice-card fi d1">
         <div class="voice-q">"</div>
-        <p class="voice-text">先生が子どもの個性を大切にしてくれます。「あなたにはこういう良さがある」と言ってもらえて、娘の自己肯定感がぐんと上がりました。</p>
+        <p class="voice-text">先生が子どもの個性を大切にしてくれます。「あなたにはこういう良さがある」と言ってもらえて、娘の「私にもできる」という気持ちがぐんと育ちました。</p>
         <p class="voice-author">ダンスクラス · 8歳女の子のお母さま</p>
       </div>
     </div>
@@ -981,7 +1069,7 @@
       <span class="partner-tag">国際空手道 三浦道場</span>
       <span class="partner-tag">PEACE ONE</span>
       <span class="partner-tag">FlexStyle Dance</span>
-      <span class="partner-tag">GOLD'S GYM</span>
+      <span class="partner-tag">バレエ</span>
     </div>
   </div>
 </section>
@@ -997,7 +1085,7 @@
     <div class="class-grid">
 
       <div class="class-card fi" id="class-ballet">
-        <div class="class-photo" style="background-image: url('class-ballet.png')">
+        <div class="class-photo" style="background-image: url('class-ballet.png'); background-size: 116% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
             <span class="class-emoji">🩰</span>
@@ -1015,17 +1103,17 @@
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
               <strong class="instructor-name">河波 佐結里</strong>
-              <p class="instructor-bio">3歳よりバレエを始める。桧垣バレエ団に入団しソリストとして活躍、ヨーロッパ海外公演にも出演。現在はフリーランスとして舞台にて活躍中。</p>
+              <p class="instructor-bio">3歳よりクラシックバレエを始め、幼少期から技術と表現力を磨く。2007年より桧垣美世子氏・小西裕紀子氏に師事。その後、桧垣バレエ団へ入団し、ソリストとして数々の舞台に出演。ヨーロッパ海外公演にも参加し、2011年からは堀内充氏に師事。現在はフリーランスとして多くの舞台で活躍中。</p>
             </div>
           </div>
-          <p class="class-desc">美しい姿勢・柔軟性・リズム感を育みます。集中力・協調性も自然と身につく人気クラス。発表会参加は自由。</p>
+          <p class="class-desc">クラシックバレエを通して身につくのは、ただ“踊る力”だけではありません。美しい姿勢や柔軟性、リズム感はもちろん、集中力・忍耐力・協調性など、人生の土台となる力も自然と育まれていきます。仲間と音楽に合わせて踊る楽しさ、「できた！」という達成感、そして自分を表現する喜びを感じてもらえるよう、笑顔あふれる温かいクラスを目指しています。</p>
           <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
       </div>
 
       <div class="class-card fi d1" id="class-theme-dance">
-        <div class="class-photo" style="background-image: url('class-theme-dance.png')">
+        <div class="class-photo" style="background-image: url('class-theme-dance.png'); background-size: 112% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
             <span class="class-emoji">🎡</span>
@@ -1043,17 +1131,17 @@
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
               <strong class="instructor-name">YO-KO</strong>
-              <p class="instructor-bio">元大手テーマパークショーダンサー。テレビ朝日系アイドル振付、元宝塚トップ娘役ソロコンサート振付など多数実績。</p>
+              <p class="instructor-bio">元大手テーマパークショーダンサー。FlexStyleダンススクール チーフプロデューサー。テレビ朝日系アイドル育成振付、元宝塚歌劇団トップ娘役ソロコンサート振付・ステージング、NHK「ボキャブライダー」振付を担当。自身が主宰するFlexStyleダンススクールでは、毎年多くのテーマパークダンサーを輩出。</p>
             </div>
           </div>
-          <p class="class-desc">テーマパークショーで踊られる夢のダンス。想像力と表現力を楽しく伸ばします。</p>
+          <p class="class-desc">ダンスを始めるきっかけは人それぞれ。「楽しそう！」「やってみたい！」その小さな一歩が、大きな成長へと繋がっていきます。続けていくために大切なのは、“好き！”という気持ちと、夢中になれる情熱です。バレエやジャズダンスを基礎に、さまざまな表現やダンススタイルを楽しく学びながら、子どもたち一人ひとりの個性を大切に指導しています。</p>
           <p class="class-price">月会費 <strong>¥7,150〜</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
       </div>
 
       <div class="class-card fi" id="class-cheer">
-        <div class="class-photo" style="background-image: url('class-cheer.png')">
+        <div class="class-photo" style="background-image: url('class-cheer.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
             <span class="class-emoji">📣</span>
@@ -1071,17 +1159,17 @@
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
               <strong class="instructor-name">Kotone</strong>
-              <p class="instructor-bio">千葉ジェッツチアスクール担当。「思いやり・応援・笑顔」のチアスピリットで子どもたちを育む。</p>
+              <p class="instructor-bio">3歳よりクラシックバレエを始め、幼少期から表現力と身体づくりを学ぶ。小・中学生時代は地元のチアダンスチームに所属し、全国大会連覇を達成。高校ではチアダンス部の部長としてチームを牽引し、全国大会優勝、世界大会準優勝を収める。大学ではソングリーディング部に所属し、全国大会準優勝。今シーズンよりSTAR JETSとして活動をスタート。</p>
             </div>
           </div>
-          <p class="class-desc">千葉ジェッツのホームゲームで実際に応援に参加！チアスピリットで笑顔と元気を育てます。</p>
+          <p class="class-desc">これまで10年以上、競技チアに真剣に向き合い、全国優勝や世界大会出場など、常に目標へ挑戦し続けてきました。チアダンスは、技術を磨くだけではなく、「思いやり」「応援する気持ち」「笑顔」を大切にするスポーツです。基礎をしっかり学びながら、仲間と励まし合い、互いに成長できる環境づくりを大切にしています。</p>
           <p class="class-price">月会費 <strong>¥7,700〜</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
       </div>
 
       <div class="class-card fi d1" id="class-street">
-        <div class="class-photo" style="background-image: url('class-street.png')">
+        <div class="class-photo" style="background-image: url('class-street.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
             <span class="class-emoji">🕺</span>
@@ -1099,17 +1187,17 @@
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
               <strong class="instructor-name">hide</strong>
-              <p class="instructor-bio">「全力で楽しむ」がモットー。少人数制（定員15名）でじっくり一人ひとりに対応。</p>
+              <p class="instructor-bio">TikTokクリエイターズライブ出演、映画「蟹工船」ダンサー役出演、東映アニメ映画「ポッピンQ」振付、「ZLOKZ」PV出演、ラクーアガーデンライブ・au KDDIスタジオゲストライブ出演、そごうダンスコンテストジャッジ、MC A.Tバックダンサーなど多数。S'CLEANのメンバーとして赤坂BLITZ・後楽園ホール・渋谷AXなどのステージも経験。</p>
             </div>
           </div>
-          <p class="class-desc">経験ゼロから始められる少人数制クラス。全力で楽しむことが上達の一番の近道。</p>
+          <p class="class-desc">津田沼・船橋エリアを中心に活動しているPeace Oneダンススクールです。ダンスの技術向上だけでなく、協調性や思いやり、そして一人ひとりの“個性”を大切にしています。「あるがままに、心のままに踊ろう enjoy dance your life〜♪」をテーマに、自分らしく輝けるレッスンを日々行っています。</p>
           <p class="class-price">月会費 <strong>¥6,600</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
       </div>
 
       <div class="class-card fi" id="class-karate">
-        <div class="class-photo" style="background-image: url('class-karate.png')">
+        <div class="class-photo" style="background-image: url('class-karate.png'); background-size: 114% auto; background-position: center top;">
           <div class="class-photo-overlay"></div>
           <div class="class-photo-label">
             <span class="class-emoji">🥋</span>
@@ -1127,10 +1215,10 @@
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
               <strong class="instructor-name">杉浦 隆一</strong>
-              <p class="instructor-bio">シカゴで3年間修業後、千葉を中心に空手指導20年。小さな成功体験を積み重ね、子どもたちに本物の自信を育む指導法。社会人には心の健康の場として、第三の居場所を提供。</p>
+              <p class="instructor-bio">アメリカ・シカゴにて3年間、空手の弟子として修業を積む。帰国後は千葉を中心に、20年以上にわたり空手指導を続け、多くの生徒の成長を支えている。技術指導だけでなく、礼儀・精神力・人としての成長を大切にした指導に定評がある。</p>
             </div>
           </div>
-          <p class="class-desc">指導歴20年のベテランが直接指導。礼儀・集中力・自信を丁寧に育てます。大人の方の第三の居場所としても。</p>
+          <p class="class-desc">子どもたちには、日々の練習の中で「できた！」という小さな成功体験を積み重ね、自信を育てながら、将来社会で活躍できる力を身につけてほしいと思っています。空手を通して、礼儀や挑戦する気持ち、諦めない心を育み、“大人になるための準備”を大切に指導しています。社会人の皆様にとっては、道場が“第三の居場所”となれば嬉しく思います。</p>
           <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
@@ -1154,11 +1242,11 @@
             <div class="instructor-avatar" style="display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--sand);">👑</div>
             <div class="instructor-info">
               <span class="instructor-label">INSTRUCTOR</span>
-              <strong class="instructor-name">NANA</strong>
-              <p class="instructor-bio">バレエの基礎を「楽しく、しっかり」指導。テーマパーク出身のスペシャリスト。</p>
+              <strong class="instructor-name">確認中</strong>
+              <p class="instructor-bio">講師情報は現在確認中です。詳細が決まり次第、こちらに掲載します。</p>
             </div>
           </div>
-          <p class="class-desc">ダンスの基礎となるバレエを楽しく本格的に。テーマパーク出身講師が丁寧に指導します。</p>
+          <p class="class-desc">テーマパークバレエの講師経歴・コメントは現在確認中です。レッスン内容や体験については、お気軽にお問い合わせください。</p>
           <p class="class-price">月会費 <strong>¥7,150〜</strong></p>
           <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
         </div>
@@ -1217,7 +1305,7 @@
           <span class="faq-q-inner">見学だけでもできますか？</span>
           <span class="faq-icon">＋</span>
         </div>
-        <div class="faq-a" style="display:none;">はい、見学は随時受け付けています。まずどんな雰囲気か見てから判断したい、というお気持ちもよく理解できます。お気軽にお電話かフォームからご連絡ください。</div>
+        <div class="faq-a" style="display:none;">はい、見学は随時受け付けています。まずどんな雰囲気か見てから判断したい、というお気持ちもよく理解できます。お気軽にお電話か<a href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">見学・体験フォーム</a>からご連絡ください。</div>
       </div>
     </div>
   </div>
@@ -1249,7 +1337,8 @@
 
 <footer>
   <p>GOLD'S GYM 南船橋千葉 キッズスクール</p>
-  <p>千葉県船橋市浜町2-1-1 ビビット南船橋 3F</p>
+  <p>〒273-0012 千葉県船橋市浜町2-2-7 ららぽーとTOKYO-BAY North Gate 4F</p>
+  <p>JR京葉線《南船橋駅》より徒歩約10分 · 京成本線《船橋競馬場駅》より徒歩約5分</p>
   <p><a href="tel:0474952525">047-495-2525</a> · <a href="https://www.goldsgym.jp/shop/12135/" target="_blank" rel="noopener">公式サイト</a></p>
   <p style="margin-top:14px;">&copy; 2025 GOLD'S GYM MINAMIFUNABASHI CHIBA. All Rights Reserved.</p>
 </footer>

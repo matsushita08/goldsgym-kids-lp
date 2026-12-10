@@ -6,8 +6,8 @@ Gold's Gym Minamifunabashi Chiba — Kids School Landing Page
 
 - **スタイル**: California Beach（砂・オーシャン・オレンジ）
 - **構成**: Pure HTML/CSS/JS single-file（`index.html` 1本）
-- **デプロイ**: Cloudflare Pages（`goldsgym-kids-lp` プロジェクト）
-- **URL**: https://goldsgym-kids-lp.pages.dev
+- **デプロイ**: Cloudflare Pages（`ggminamifunabashi-kids` プロジェクト）
+- **URL**: https://ggminamifunabashi-kids.pages.dev
 
 ## ファイル構成
 
@@ -59,7 +59,7 @@ mkdir -p /tmp/lp-deploy
 cp index.html /tmp/lp-deploy/
 cp *.jpg *.png /tmp/lp-deploy/ 2>/dev/null || true
 cd /tmp/lp-deploy
-npx wrangler pages deploy . --project-name goldsgym-kids-lp --branch main
+npx wrangler pages deploy . --project-name ggminamifunabashi-kids --branch main
 ```
 
 ## 注意事項
