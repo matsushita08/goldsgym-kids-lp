@@ -735,6 +735,37 @@
     .class-card { box-shadow: none; border: 1px solid var(--sand-dk); }
     .reassure .wave-line { background: var(--cream) !important; }
     .cta-bg { background: none; }
+
+    /* Compact class comparison: no horizontal scrolling on phones. */
+    .class-compare {
+      width: 100%; max-width: 840px; margin: 0 auto;
+      table-layout: fixed; border-spacing: 0;
+      background: var(--cream); color: var(--text); border-radius: 12px;
+      text-align: left; font-size: 16px; line-height: 1.55;
+    }
+    .class-compare .compare-name { width: 35%; }
+    .class-compare .compare-age { width: 25%; }
+    .class-compare .compare-day { width: 13%; }
+    .class-compare .compare-fee { width: 27%; }
+    .class-compare th, .class-compare td { padding: 12px 8px; vertical-align: middle; }
+    .class-compare thead th { border-bottom: 2px solid var(--ocean); }
+    .class-compare tbody tr + tr > * { border-top: 1px solid var(--sand-dk); }
+    .class-compare thead th:last-child, .class-compare .compare-price {
+      text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .class-compare th:first-child { padding-left: 14px; }
+    .class-compare tr > :last-child { padding-right: 14px; }
+    .class-compare a { color: var(--ocean); text-decoration: underline; text-underline-offset: .18em; }
+    .class-compare a:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
+    .class-card[id] { scroll-margin-top: 90px; }
+    .class-booking-name { margin: 12px 0 0; line-height: 1.6; font-size: 16px; }
+    @media (max-width: 390px) {
+      .class-compare-section { padding-inline: 12px; }
+      .class-compare { font-size: 15px; }
+      .class-compare th, .class-compare td { padding: 10px 4px; }
+      .class-compare th:first-child { padding-left: 7px; }
+      .class-compare tr > :last-child { padding-right: 7px; }
+    }
 </style>
 </head>
 <body>
@@ -830,54 +861,63 @@
 </section>
 
 
-<!-- IDENTITY BAR -->
-<section class="identity">
+<!-- CLASS COMPARISON -->
+<section class="identity class-compare-section" aria-labelledby="class-compare-title">
   <div class="identity-inner">
-    <h2 class="identity-tag">気になるクラスを選ぶ</h2>
-    <p class="identity-sub">写真を押すと、対象年齢・曜日・月会費を確認できます。</p>
-    <div class="sport-badges fi d2">
-      <a class="sport-badge" href="#class-ballet">
-        <div class="sport-badge-img" style="background-image: url('class-ballet.png'); background-size: auto 120%; background-position: center 30%;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">バレエ</div>
-      </a>
-      <a class="sport-badge" href="#class-theme-dance">
-        <div class="sport-badge-img" style="background-image: url('class-theme-dance.png'); background-size: auto 130%; background-position: center top;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">テーマパークダンス</div>
-      </a>
-      <a class="sport-badge" href="#class-cheer">
-        <div class="sport-badge-img" style="background-image: url('class-cheer.png'); background-size: auto 130%; background-position: center top;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">チアダンス</div>
-      </a>
-      <a class="sport-badge" href="#class-street">
-        <div class="sport-badge-img" style="background-image: url('class-street.png'); background-size: auto 130%; background-position: center top;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">ストリートダンス</div>
-      </a>
-      <a class="sport-badge" href="#class-karate">
-        <div class="sport-badge-img" style="background-image: url('class-karate.png'); background-size: auto 130%; background-position: center top;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">空手</div>
-      </a>
-      <a class="sport-badge" href="#class-theme-ballet">
-        <div class="sport-badge-img" style="background-image: url('class-theme-ballet.jpg'); background-size: auto 130%; background-position: center bottom;"></div>
-        <div class="sport-badge-overlay"></div>
-        <div class="sport-badge-name">テーマパークバレエ</div>
-      </a>
-    </div>
+    <h2 class="identity-tag" id="class-compare-title">気になるクラスを選ぶ</h2>
+    <p class="identity-sub">対象・曜日・月会費を一覧で比較できます。クラス名を押すと詳細へ。</p>
+    <table class="class-compare" aria-labelledby="class-compare-title">
+      <colgroup><col class="compare-name"><col class="compare-age"><col class="compare-day"><col class="compare-fee"></colgroup>
+      <thead>
+        <tr><th scope="col">クラス</th><th scope="col">対象</th><th scope="col">曜日</th><th scope="col">月会費</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="#class-ballet">キッズ・ジュニアバレエ</a></th>
+          <td>3歳〜小学6年生</td>
+          <td>毎週土曜</td>
+          <td class="compare-price">5,500円〜</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#class-theme-dance">テーマパークダンス</a></th>
+          <td>4歳〜</td>
+          <td>毎週木曜</td>
+          <td class="compare-price">7,150円〜</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#class-cheer">チアダンス（千葉ジェッツ）</a></th>
+          <td>年少〜中学生</td>
+          <td>火・金</td>
+          <td class="compare-price">7,700円〜</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#class-street">ストリートダンス</a></th>
+          <td>4歳〜中学生</td>
+          <td>火・水</td>
+          <td class="compare-price">6,600円</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#class-karate">空手（三浦道場）</a></th>
+          <td>キッズ〜大人</td>
+          <td>毎週火曜</td>
+          <td class="compare-price">5,500円〜</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#class-theme-ballet">テーマパークバレエ</a></th>
+          <td>小学1年生〜中高生</td>
+          <td>毎週水曜</td>
+          <td class="compare-price">7,150円〜</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
-
-
-
 
 <!-- ⑦ CLASSES -->
 <section class="classes">
   <div class="classes-inner">
 
-    <h2 class="sec-h2 fi d1">クラス・曜日・月会費</h2>
+    <h2 class="sec-h2 fi d1">クラスの詳細</h2>
     <p class="sec-lead fi d2">初回無料体験 · 見学もOK · 入会不要</p>
 
     <div class="class-grid">
@@ -906,7 +946,8 @@
           </div>
           <p class="class-desc">クラシックバレエを通して身につくのは、ただ“踊る力”だけではありません。美しい姿勢や柔軟性、リズム感はもちろん、集中力・忍耐力・協調性など、人生の土台となる力も自然と育まれていきます。仲間と音楽に合わせて踊る楽しさ、「できた！」という達成感、そして自分を表現する喜びを感じてもらえるよう、笑顔あふれる温かいクラスを目指しています。</p>
           <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
-          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <a class="class-btn" aria-describedby="booking-ballet" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <p class="class-booking-name" id="booking-ballet">予約フォームでは<strong>「キッズバレエ」</strong>をお選びください。</p>
         </div>
       </div>
 
@@ -962,7 +1003,8 @@
           </div>
           <p class="class-desc">これまで10年以上、競技チアに真剣に向き合い、全国優勝や世界大会出場など、常に目標へ挑戦し続けてきました。チアダンスは、技術を磨くだけではなく、「思いやり」「応援する気持ち」「笑顔」を大切にするスポーツです。基礎をしっかり学びながら、仲間と励まし合い、互いに成長できる環境づくりを大切にしています。</p>
           <p class="class-price">月会費 <strong>¥7,700〜</strong></p>
-          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <a class="class-btn" aria-describedby="booking-cheer" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <p class="class-booking-name" id="booking-cheer">予約フォームでは<strong>「千葉ジェッツチアリーディング」</strong>をお選びください。</p>
         </div>
       </div>
 
@@ -990,7 +1032,8 @@
           </div>
           <p class="class-desc">津田沼・船橋エリアを中心に活動しているPeace Oneダンススクールです。ダンスの技術向上だけでなく、協調性や思いやり、そして一人ひとりの“個性”を大切にしています。「あるがままに、心のままに踊ろう enjoy dance your life〜♪」をテーマに、自分らしく輝けるレッスンを日々行っています。</p>
           <p class="class-price">月会費 <strong>¥6,600</strong></p>
-          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <a class="class-btn" aria-describedby="booking-street" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <p class="class-booking-name" id="booking-street">予約フォームでは<strong>「PEACEONE」</strong>をお選びください。</p>
         </div>
       </div>
 
@@ -1018,7 +1061,8 @@
           </div>
           <p class="class-desc">子どもたちには、日々の練習の中で「できた！」という小さな成功体験を積み重ね、自信を育てながら、将来社会で活躍できる力を身につけてほしいと思っています。空手を通して、礼儀や挑戦する気持ち、諦めない心を育み、“大人になるための準備”を大切に指導しています。社会人の皆様にとっては、道場が“第三の居場所”となれば嬉しく思います。</p>
           <p class="class-price">月会費 <strong>¥5,500〜</strong></p>
-          <a class="class-btn" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <a class="class-btn" aria-describedby="booking-karate" href="https://docs.google.com/forms/d/1KSVO0hkLDvp4ZYEipSl-GulR5zYk9rGZy6NU7tLkQu0/viewform" target="_blank" rel="noopener">まずは体験してみる →</a>
+          <p class="class-booking-name" id="booking-karate">予約フォームでは<strong>「三浦道場」</strong>をお選びください。</p>
         </div>
       </div>
 
