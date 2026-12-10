@@ -54,13 +54,9 @@ school-info.md      ← スクール情報の原本（クラス・料金・講�
 
 ## デプロイ方法
 
-```bash
-mkdir -p /tmp/lp-deploy
-cp index.html /tmp/lp-deploy/
-cp *.jpg *.png /tmp/lp-deploy/ 2>/dev/null || true
-cd /tmp/lp-deploy
-npx wrangler pages deploy . --project-name ggminamifunabashi-kids --branch main
-```
+GitHub の main ブランチの変更を、既存の Cloudflare Pages プロジェクト ggminamifunabashi-kids に自動反映する。紹介カードの公開URLは変えない。
+
+公開するのは index.html とそこから参照される画像のみ。
 
 ## 注意事項
 
